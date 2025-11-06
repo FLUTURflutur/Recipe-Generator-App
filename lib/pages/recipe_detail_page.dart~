@@ -1,0 +1,28 @@
+import 'package:flutter/material.dart';
+import "../models/recipe.dart";
+
+class RecipeDetailsPage extends StatelessWidget {
+  final Recipe recipe;
+
+  RecipeDetailsPage({required this.recipe});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(recipe.name, style: TextStyle(color: Colors.white))),
+      backgroundColor: Colors.pinkAccent,
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: ListView(
+          children: [
+            Text('Ingredients:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.pinkAccent)),
+            Text(recipe.ingredients.join(', ')),
+            SizedBox(height: 16),
+            Text('Instructions:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.pinkAccent)),
+            Text(recipe.instructions),
+          ],
+        ),
+      ),
+    );
+  }
+}

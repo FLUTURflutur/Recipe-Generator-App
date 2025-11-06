@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "367381346216",
+    "project_id": "recipegenerator-a59a0",
+    "storage_bucket": "recipegenerator-a59a0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:367381346216:android:1d3d7c61bb551b54b48f9d",
+        "android_client_info": {
+          "package_name": "com.example.recipe_generator"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4UAkI2kkn2XTGJTrWxoM3O99L_p_agqk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:367381346216:android:0bc720fe8732c0cab48f9d",
+        "android_client_info": {
+          "package_name": "com.example.recipe_generator_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4UAkI2kkn2XTGJTrWxoM3O99L_p_agqk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

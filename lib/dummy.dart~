@@ -1,0 +1,263 @@
+import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+class RecipeUploadButton extends StatelessWidget {
+  const RecipeUploadButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: () async {
+        final recipeRef = FirebaseFirestore.instance.collection('recipes');
+
+        List<Map<String, dynamic>> recipes = [
+          {
+            "name": "Baklava",
+            "ingredients": ["phyllo dough", "walnuts", "butter", "sugar", "honey", "lemon juice"],
+            "instructions": "Layer phyllo with butter and nuts, bake, and pour syrup over cooled pastry."
+          },
+          {
+            "name": "Kadaif",
+            "ingredients": ["shredded phyllo", "walnuts", "butter", "sugar", "lemon juice"],
+            "instructions": "Fill shredded phyllo with nuts, bake, and soak in syrup."
+          },
+          {
+            "name": "Tulumba",
+            "ingredients": ["flour", "eggs", "yogurt", "oil", "sugar syrup"],
+            "instructions": "Pipe dough into hot oil, fry until golden, then soak in cold syrup."
+          },
+          {
+            "name": "Tufahije",
+            "ingredients": ["apples", "walnuts", "sugar", "milk", "whipped cream"],
+            "instructions": "Core apples, stuff with nuts, cook in syrup, and top with cream."
+          },
+          {
+            "name": "Sutlijaš (Rice Pudding)",
+            "ingredients": ["rice", "milk", "sugar", "vanilla", "cinnamon"],
+            "instructions": "Cook rice slowly in milk and sugar until creamy."
+          },
+          {
+            "name": "Revanija",
+            "ingredients": ["semolina", "eggs", "yogurt", "sugar", "lemon syrup"],
+            "instructions": "Bake semolina cake and pour lemon syrup while hot."
+          },
+          {
+            "name": "Krempita",
+            "ingredients": ["eggs", "milk", "sugar", "custard powder", "pastry"],
+            "instructions": "Layer puff pastry with creamy custard and chill."
+          },
+          {
+            "name": "Šampita",
+            "ingredients": ["egg whites", "sugar", "gelatin", "biscuit base"],
+            "instructions": "Whip egg whites with sugar, set over biscuit layer, and chill."
+          },
+          {
+            "name": "Čupavci",
+            "ingredients": ["flour", "eggs", "cocoa", "coconut flakes", "butter"],
+            "instructions": "Bake sponge cake, dip in chocolate, roll in coconut."
+          },
+          {
+            "name": "Vanilice",
+            "ingredients": ["flour", "butter", "powdered sugar", "jam", "vanilla"],
+            "instructions": "Bake cookies, sandwich with jam, and dust with sugar."
+          },
+          {
+            "name": "Medena Pita",
+            "ingredients": ["honey", "flour", "eggs", "sugar", "milk cream"],
+            "instructions": "Bake honey layers and fill with cooked cream."
+          },
+          {
+            "name": "Uštipci (Sweet Fritters)",
+            "ingredients": ["flour", "yeast", "milk", "sugar", "oil"],
+            "instructions": "Fry dough balls and dust with sugar or dip in jam."
+          },
+          {
+            "name": "Orahnjača (Walnut Roll)",
+            "ingredients": ["yeast dough", "walnuts", "sugar", "milk", "butter"],
+            "instructions": "Roll dough with walnut filling and bake."
+          },
+          {
+            "name": "Makovnjača (Poppy Seed Roll)",
+            "ingredients": ["yeast dough", "poppy seeds", "sugar", "milk"],
+            "instructions": "Prepare sweet roll with poppy seed filling and bake."
+          },
+          {
+            "name": "Rahat Lokum (Turkish Delight)",
+            "ingredients": ["cornstarch", "sugar", "rosewater", "gelatin", "powdered sugar"],
+            "instructions": "Boil until firm, cut into cubes, coat with sugar."
+          },
+          {
+            "name": "Koh (Semolina Cake)",
+            "ingredients": ["semolina", "eggs", "milk", "sugar", "vanilla"],
+            "instructions": "Bake fluffy semolina cake and pour cold milk over hot cake."
+          },
+          {
+            "name": "Palačinke (Crepes)",
+            "ingredients": ["flour", "eggs", "milk", "sugar", "jam or Nutella"],
+            "instructions": "Make thin crepes, fill with jam or chocolate spread."
+          },
+          {
+            "name": "Plazma Torta",
+            "ingredients": ["plazma biscuits", "milk", "butter", "sugar", "chocolate"],
+            "instructions": "Layer crushed biscuits with cream and top with chocolate."
+          },
+          {
+            "name": "Kokos Kocke",
+            "ingredients": ["flour", "eggs", "coconut", "sugar", "chocolate"],
+            "instructions": "Make sponge, dip in chocolate, roll in coconut."
+          },
+          {
+            "name": "Boza",
+            "ingredients": ["cornmeal", "sugar", "yeast", "water"],
+            "instructions": "Ferment boiled cornmeal mixture and chill."
+          },
+          {
+            "name": "Kadaif Cheesecake",
+            "ingredients": ["kadaif pastry", "cream cheese", "sugar", "lemon", "butter"],
+            "instructions": "Make crispy kadaif base, top with cheesecake filling."
+          },
+          {
+            "name": "Tulumbe Cheesecake",
+            "ingredients": ["tulumba", "cream cheese", "sugar", "vanilla", "whipped cream"],
+            "instructions": "Layer tulumba in dish, cover with cheesecake filling."
+          },
+          {
+            "name": "Rozata (Dubrovnik Creme Caramel)",
+            "ingredients": ["eggs", "milk", "sugar", "rose liqueur", "vanilla"],
+            "instructions": "Make custard with caramel base, bake in water bath."
+          },
+          {
+            "name": "Peaches (Breskvice)",
+            "ingredients": ["flour", "eggs", "sugar", "jam", "rum", "food coloring"],
+            "instructions": "Bake cookie halves, fill with jam, color to look like peaches."
+          },
+          {
+            "name": "Gurabije",
+            "ingredients": ["flour", "sugar", "butter", "yogurt", "baking powder"],
+            "instructions": "Form soft cookies and bake until lightly golden."
+          },
+          {
+            "name": "Krofne (Donuts)",
+            "ingredients": ["flour", "yeast", "milk", "sugar", "jam"],
+            "instructions": "Fry dough and fill with jam or chocolate."
+          },
+          {
+            "name": "Banana Torta",
+            "ingredients": ["bananas", "biscuits", "pudding", "whipped cream"],
+            "instructions": "Layer sliced banana with biscuit and cream layers."
+          },
+          {
+            "name": "Jabukovača (Apple Pie)",
+            "ingredients": ["apples", "phyllo dough", "cinnamon", "sugar", "butter"],
+            "instructions": "Wrap spiced apples in dough and bake until golden."
+          },
+          {
+            "name": "Kompot",
+            "ingredients": ["fruit", "sugar", "water", "clove", "cinnamon"],
+            "instructions": "Simmer fruit in sweet spiced water and cool."
+          },
+          {
+            "name": "Karamel Kocke",
+            "ingredients": ["sugar", "eggs", "milk", "cream", "vanilla"],
+            "instructions": "Bake soft caramel sponge with creamy topping."
+          },
+          {
+            "name": "Rum Torte",
+            "ingredients": ["rum", "eggs", "sugar", "biscuits", "walnuts"],
+            "instructions": "Mix biscuit base with rum and layer with cream."
+          },
+          {
+            "name": "Bosnian Hurmašice",
+            "ingredients": ["flour", "butter", "sugar", "semolina", "syrup"],
+            "instructions": "Bake shaped dough and soak in lemony syrup."
+          },
+          {
+            "name": "Bajadera",
+            "ingredients": ["biscuits", "walnuts", "chocolate", "milk", "butter"],
+            "instructions": "Layer nut-chocolate mix and top with glaze."
+          },
+          {
+            "name": "Torta od Griza (Semolina Cake)",
+            "ingredients": ["semolina", "milk", "sugar", "vanilla", "jam"],
+            "instructions": "Make thick semolina layer, chill, and add jam glaze."
+          },
+          {
+            "name": "Zito (Slava Wheat Dessert)",
+            "ingredients": ["wheat berries", "sugar", "walnuts", "cinnamon"],
+            "instructions": "Boil wheat, mix with nuts and sugar, serve chilled."
+          },
+          {
+            "name": "Šnenokle (Floating Island)",
+            "ingredients": ["eggs", "milk", "sugar", "vanilla"],
+            "instructions": "Poach egg whites, float on vanilla custard sauce."
+          },
+          {
+            "name": "Čokoladni Kuglice",
+            "ingredients": ["biscuits", "cocoa", "butter", "rum", "coconut"],
+            "instructions": "Mix, roll into balls, and coat in coconut."
+          },
+          {
+            "name": "Prhke kiflice",
+            "ingredients": ["flour", "butter", "walnuts", "vanilla", "jam"],
+            "instructions": "Roll dough with filling, bake and dust with sugar."
+          },
+          {
+            "name": "Ledene Kocke",
+            "ingredients": ["chocolate", "milk", "cream", "eggs", "sugar"],
+            "instructions": "Create layered chocolate cream cake and chill."
+          },
+          {
+            "name": "Kesten Pire (Chestnut Puree)",
+            "ingredients": ["chestnuts", "sugar", "rum", "whipped cream"],
+            "instructions": "Mash boiled chestnuts with flavoring and serve with cream."
+          },
+          {
+            "name": "Sirnica sa Medom",
+            "ingredients": ["cottage cheese", "phyllo", "honey", "eggs"],
+            "instructions": "Wrap sweet cheese in dough and bake, drizzle with honey."
+          },
+          {
+            "name": "Smokvica Torta",
+            "ingredients": ["dried figs", "walnuts", "biscuits", "chocolate"],
+            "instructions": "Layer fig and nut filling with chocolate cream."
+          },
+          {
+            "name": "Medenjaci (Honey Cookies)",
+            "ingredients": ["honey", "flour", "cinnamon", "cloves", "egg"],
+            "instructions": "Mix, shape, and bake spiced honey cookies."
+          },
+          {
+            "name": "Oblande",
+            "ingredients": ["wafer sheets", "milk", "sugar", "nuts", "butter"],
+            "instructions": "Layer nut cream between wafers and press."
+          },
+          {
+            "name": "Jaffa Keks Torta",
+            "ingredients": ["jaffa cakes", "pudding", "milk", "chocolate glaze"],
+            "instructions": "Layer cookies and pudding, chill with chocolate top."
+          },
+          {
+            "name": "Voćna Salata (Fruit Salad)",
+            "ingredients": ["mixed fruit", "honey", "lemon juice", "mint"],
+            "instructions": "Chop fruit and mix with sweet citrus dressing."
+          },
+          {
+            "name": "Domaći Sladoled",
+            "ingredients": ["milk", "sugar", "eggs", "vanilla", "cream"],
+            "instructions": "Cook custard, chill, and freeze while stirring."
+          }
+        ];
+
+
+        for (var recipe in recipes) {
+          await recipeRef.add(recipe);
+        }
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('✅ Recipes uploaded!')),
+        );
+      },
+      child: Text('Upload Recipes to Firestore'),
+    );
+  }
+}

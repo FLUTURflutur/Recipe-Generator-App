@@ -1,0 +1,44 @@
+// android/app/build.gradle
+
+plugins {
+    id "com.android.application"                 // Required for Android app builds
+    id "kotlin-android"                          // Kotlin plugin for Android
+    id "dev.flutter.flutter-gradle-plugin"        // Flutter Gradle plugin
+}
+
+android {
+    namespace = "com.example.recipe_generator"   // Your app's package name (matches AndroidManifest.xml)
+    compileSdk = 34                              // Match with your installed compile SDK version
+
+    ndkVersion = "25.1.8937393"                  // Optional: If using NDK, ensure this matches the version installed
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8  // Ensure compatibility with Java 8
+        targetCompatibility = JavaVersion.VERSION_1_8  // Ensure compatibility with Java 8
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_1_8       // Kotlin JVM target version
+    }
+
+    defaultConfig {
+        applicationId = "com.example.recipe_generator"  // Your app's package name
+        minSdk = 21                                   // Minimum SDK version (Firebase requires 19+)
+        targetSdk = 34                                // Target SDK version
+        versionCode = 1                               // Version code, increment on new versions
+        versionName = "1.0"                          // Version name (user-facing version)
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.debug   // Release signing config (use production keys for release builds)
+        }
+    }
+}
+
+flutter {
+    source = "../.."  // Point to the Flutter SDK (should be correct by default)
+}
+
+// Apply Firebase plugin (necessary for Firebase features like authentication, firestore, etc.)
+apply plugin: 'com.google.gms.google-services'  // This line should be at the bottom to apply Google services plugin
